@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>tina</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/buzz/1.2.0/buzz.min.js"></script>
+  <style>
+    body {
+  background-color: rgba(255, 255, 255, 0.449);}
+    .row {
+      display: flex;
+      justify-content: center;
+      margin: 10px auto;
+    }
+    .image-container {
+      padding: 20px;
+    }
+    .image-container img {
+      max-width: 200px;
+      height: auto;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .image-container img:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+
+  <div class="row">
+    <div class="image-container"><img id="img1" src="img/1.png" data-hover="img/1.png" data-click="img/2.png"></div>
+    <div class="image-container"><img id="img2" src="img/3.png" data-hover="img/3.png" data-click="img/4.png"></div>
+    <div class="image-container"><img id="img3" src="img/5.png" data-hover="img/5.png" data-click="img/6.png"></div>
+  </div>
+  <div class="row">
+    <div class="image-container"><img id="img4" src="img/7.png" data-hover="img/7.png" data-click="img/8.png"></div>
+    <div class="image-container"><img id="img5" src="img/9.png" data-hover="img/9.png" data-click="img/10.png"></div>
+    <div class="image-container"><img id="img6" src="img/11.png" data-hover="img/11.png" data-click="img/12.png"></div>
+  </div>
+  <div class="row">
+    <div class="image-container"><img id="img7" src="img/13.png" data-hover="img/13.png" data-click="img/14.png"></div>
+    <div class="image-container"><img id="img8" src="img/15.png" data-hover="img/15.png" data-click="img/16.png"></div>
+    <div class="image-container"><img id="img9" src="img/17.png" data-hover="img/17.png" data-click="img/18.png"></div>
+  </div>
+
+  <script>
+    // 사운드 매핑
+    const sounds = {
+      img1: new buzz.sound("sound/camera.mp3"),
+      img2: new buzz.sound("sound/door_open.mp3"),
+      img3: new buzz.sound("sound/message.mp3"),
+      img4: new buzz.sound("sound/mic.mp3"),
+      img5: new buzz.sound("sound/profile01.mp3"),
+      img6: new buzz.sound("sound/graph.mp3"),
+      img7: new buzz.sound("sound/pop.mp3"),
+      img8: new buzz.sound("sound/switch.mp3"),
+      img9: new buzz.sound("sound/screen.mp3"),
+    };
+
+    // 이미지 이벤트 설정
+    document.querySelectorAll("img").forEach(img => {
+      const originalSrc = img.src;
+      const hoverSrc = img.dataset.hover;
+      const clickSrc = img.dataset.click;
+      let toggled = false; // 토글 상태
+
+      // hover (토글이 안 되어있을 때만 동작)
+      img.addEventListener("mouseover", () => {
+        if (!toggled) img.src = hoverSrc;
+      });
+      img.addEventListener("mouseout", () => {
+        if (!toggled) img.src = originalSrc;
+      });
+
+      // 클릭 시 원래 <-> 클릭 이미지 토글
+      img.addEventListener("click", () => {
+        if (toggled) {
+          img.src = originalSrc; // 다시 원래 이미지
+          toggled = false;
+        } else {
+          img.src = clickSrc;    // 클릭 이미지
+          toggled = true;
+        }
+        sounds[img.id].play();
+      });
+    });
+    
+  </script>
+</body>
+
+
+</html>
+
